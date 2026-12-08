@@ -61,7 +61,7 @@ def detail(kode: str):
 def tambah_matkul(data: MatkulIn):
     for m in DATA:
         if m["kode"] == data.kode:
-            raise HTTPException(status_code=409, detail="Kode mata kuliah sudah ada")
+            raise HTTPException(status_code=409, detail=f"Kode {data.kode} sudah ada")
     baru = data.model_dump()
     DATA.append(baru)
     return baru
