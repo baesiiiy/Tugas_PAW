@@ -23,6 +23,10 @@ DATA: list[dict] = [
 def beranda():
     return {"pesan": "API KRS berjalan"}
 
+@app.get("/halo/{nama}")
+def halo(nama: str):
+    return {"pesan": f"Halo, {nama}!"}
+
 A = 5  # digit terakhir NIM 124140045
 
 @app.get("/matkul")
