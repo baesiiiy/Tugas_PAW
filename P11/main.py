@@ -66,6 +66,16 @@ def tambah_matkul(data: MatkulIn):
     DATA.append(baru)
     return baru
 
+@app.put("/matkul/{kode}", response_model=MatkulOut)
+def ubah_matkul(kode: str, data: MatkulIn):
+    for m in DATA:
+        if m["kode"] == kode:
+            m["nama"] = data.nama
+            m["sks"] = data.sks
+            return m
+    raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
+
+
 
 # TODO 1: GET /matkul dengan query sks (opsional) dan batas (bawaan 5 + A)
 # TODO 2: GET /matkul/{kode}, 404 bila tidak ada
