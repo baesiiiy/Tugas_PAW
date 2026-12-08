@@ -42,6 +42,20 @@ def detail(kode: str):
             return m
     raise HTTPException(status_code=404, detail="Mata kuliah tidak ditemukan")
 
+class MatkulIn(BaseModel):
+    kode: str = Field(min_length=1)
+    nama: str = Field(min_length=1)
+    sks: int = Field(ge=1, le=6)
+
+@app.post("/matkul", status_code=201)
+def tambah_matkul(data: MatkulIn):
+    for m in DATA:
+        if m["kode"] == data.kode:
+            raise HTTPException(status_code=409, detail="Kode mata kuliah sudah ada")
+    baru = data.model_dump()
+    DATA.append(baru)
+    return baru
+
 # TODO 1: GET /matkul dengan query sks (opsional) dan batas (bawaan 5 + A)
 # TODO 2: GET /matkul/{kode}, 404 bila tidak ada
 # TODO 3: model MatkulIn dan POST /matkul (201, 409 bila kode sudah ada)
