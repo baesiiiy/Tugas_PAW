@@ -1,6 +1,6 @@
-from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi import FastAPI, HTTPException, Query
 
 app = FastAPI(title="API KRS")
 
@@ -23,9 +23,17 @@ DATA: list[dict] = [
 def beranda():
     return {"pesan": "API KRS berjalan"}
 
+A = 5  # digit terakhir NIM 124140045
+
 @app.get("/matkul")
-def daftar_matkul():
-    return DATA
+def daftar_matkul(
+    sks: int | None = None,
+    batas: int = Query(default=5 + A, ge=1),
+):
+    hasil = DATA
+    if sks is not None:
+        hasil = [m for m in hasil if m["sks"] == sks]
+    return hasil[:batas]
 
 # TODO 1: GET /matkul dengan query sks (opsional) dan batas (bawaan 5 + A)
 # TODO 2: GET /matkul/{kode}, 404 bila tidak ada
