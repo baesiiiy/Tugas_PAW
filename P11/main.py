@@ -40,7 +40,7 @@ def halo(nama: str):
 
 A = 5  # digit terakhir NIM 124140045
 
-@app.get("/matkul")
+@app.get("/matkul", response_model=list[MatkulOut])
 def daftar_matkul(
     sks: int | None = None,
     batas: int = Query(default=5 + A, ge=1),
@@ -50,7 +50,7 @@ def daftar_matkul(
         hasil = [m for m in hasil if m["sks"] == sks]
     return hasil[:batas]
 
-@app.get("/matkul/{kode}")
+@app.get("/matkul/{kode}", response_model=MatkulOut)
 def detail(kode: str):
     for m in DATA:
         if m["kode"] == kode:
